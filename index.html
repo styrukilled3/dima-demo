@@ -71,7 +71,7 @@ html.lenis,html.lenis body{height:auto}
 body.menu-open .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
 body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
 .mmenu{position:fixed;inset:0;z-index:40;background:rgba(246,240,231,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;pointer-events:none;visibility:hidden;transition:.5s}
-.mmenu a{font-size:34px;letter-spacing:-.03em;opacity:0;transform:translateY(16px);transition:.5s var(--ease)}
+.mmenu a{font-size:28px;letter-spacing:-.03em;opacity:0;transform:translateY(16px);transition:.5s var(--ease)}
 body.menu-open .mmenu{opacity:1;pointer-events:auto;visibility:visible}
 body.menu-open .mmenu a{opacity:1;transform:none}
 body.menu-open .mmenu a:nth-child(2){transition-delay:.06s}
@@ -162,6 +162,16 @@ body.menu-open .mmenu a:nth-child(4){transition-delay:.18s}
 .chip{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:8px 10px;font-size:10.5px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px -10px rgba(0,0,0,.3);animation:float 6s ease-in-out infinite}
 .chip i{width:8px;height:8px;border-radius:50%;background:#7fb07a;box-shadow:0 0 0 4px rgba(127,176,122,.2)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.s-cats{padding-top:120px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.cats h5{font-size:34px;letter-spacing:-.03em;margin:4px 0 8px}
+.cat-list a{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.cat-list a:hover b{transform:translateX(-4px)}
+.cat-list b{font-weight:400;transition:transform .4s var(--ease)}
+.places,.more{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+.places .pill{text-transform:none;padding:8px 16px}
+@media (max-width:640px){.cats{grid-template-columns:1fr}.s-cats{padding-top:80px}}
 
 /* tour + bảng giá */
 .prod-shell{position:relative;border-radius:34px;overflow:hidden;padding:72px 40px 0;background:linear-gradient(180deg,#f3ead8 0%,#efe7da 30%,#dfe8f1 70%,#c9dcef 100%)}
@@ -298,9 +308,9 @@ body.menu-open .mmenu a:nth-child(4){transition-delay:.18s}
 <header class="nav" id="nav">
   <div class="wrap">
     <nav class="nav-l" aria-label="Mục chính">
-      <a class="pill" href="#product">Thuê xe</a>
-      <a class="pill" href="#features">Về Dima</a>
-      <a class="pill" href="#pricing">Tour, giá</a>
+      <a class="pill" href="tour.html">Tour</a>
+      <a class="pill" href="thue-xe.html">Thuê xe</a>
+      <a class="pill" href="dich-vu.html">Dịch vụ</a>
     </nav>
     <a class="logo" href="#"><img src="assets/logo.png" alt="Dima Tour"></a>
     <div class="nav-r">
@@ -313,10 +323,13 @@ body.menu-open .mmenu a:nth-child(4){transition-delay:.18s}
   </div>
 </header>
 <nav class="mmenu" id="mmenu" aria-label="Menu">
-  <a href="#product">Thuê xe</a>
-  <a href="#features">Về Dima</a>
-  <a href="#pricing">Tour, giá</a>
-  <a href="tel:0936050228">Gọi 0936 050 228</a>
+  <a href="tour.html">Tour</a>
+  <a href="thue-xe.html">Thuê xe</a>
+  <a href="dich-vu.html">Dịch vụ</a>
+  <a href="cam-nang.html">Cẩm nang</a>
+  <a href="hinh-anh.html">Hình ảnh</a>
+  <a href="gioi-thieu.html">Giới thiệu</a>
+  <a href="lien-he.html">Liên hệ</a>
 </nav>
 
 <main>
@@ -418,6 +431,17 @@ body.menu-open .mmenu a:nth-child(4){transition-delay:.18s}
   </div>
 </section>
 
+<section class="s-cats" id="tours">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 split" data-split>113 tour,<br><span class="lt">chọn theo nơi muốn đến</span></h2>
+    </div>
+    <div class="cats"><div class="g-card rv"><div class="lbl">Tour trong nước</div><h5><a href="tour.html?nhom=Tour%20trong%20n%C6%B0%E1%BB%9Bc">68 tour</a></h5><div class="cat-list"><a href="tour.html?nhom=Kh%C3%A1m%20Ph%C3%A1%20Phan%20Thi%E1%BA%BFt"><span>Khám Phá Phan Thiết</span><b>4</b></a><a href="tour.html?nhom=Nha%20Trang%20-%20T%C3%A2y%20Nguy%C3%AAn"><span>Nha Trang - Tây Nguyên</span><b>4</b></a><a href="tour.html?nhom=Tour%20Khuy%E1%BA%BFn%20M%C3%A3i"><span>Tour Khuyến Mãi</span><b>1</b></a><a href="tour.html?nhom=Tour%20Mi%E1%BB%81n%20B%E1%BA%AFc"><span>Tour Miền Bắc</span><b>19</b></a><a href="tour.html?nhom=Tour%20Mi%E1%BB%81n%20Nam"><span>Tour Miền Nam</span><b>11</b></a><a href="tour.html?nhom=Tour%20Mi%E1%BB%81n%20Trung"><span>Tour Miền Trung</span><b>13</b></a></div></div><div class="g-card rv"><div class="lbl">Tour ngoài nước</div><h5><a href="tour.html?nhom=Tour%20ngo%C3%A0i%20n%C6%B0%E1%BB%9Bc">45 tour</a></h5><div class="cat-list"><a href="tour.html?nhom=Tour%20Ch%C3%A2u%20%C3%81"><span>Tour Châu Á</span><b>37</b></a><a href="tour.html?nhom=Tour%20Ch%C3%A2u%20%C3%82u"><span>Tour Châu Âu</span><b>7</b></a><a href="tour.html?nhom=Tour%20Ch%C3%A2u%20%C3%9Ac"><span>Tour Châu Úc</span><b>1</b></a></div></div></div>
+    <div class="places rv"><a class="pill" href="tour.html?tim=AI%20C%E1%BA%ADp">AI Cập</a><a class="pill" href="tour.html?tim=B%C3%ACnh%20Ba%20%E2%80%93%20Cam%20Ranh">Bình Ba – Cam Ranh</a><a class="pill" href="tour.html?tim=B%E1%BA%AFc%20C%E1%BA%A1n">Bắc Cạn</a><a class="pill" href="tour.html?tim=Hu%E1%BA%BF">Huế</a><a class="pill" href="tour.html?tim=H%C3%A0%20Giang">Hà Giang</a><a class="pill" href="tour.html?tim=H%E1%BA%A3i%20Ph%C3%B2ng">Hải Phòng</a><a class="pill" href="tour.html?tim=Kh%C3%A1nh%20H%C3%B2a">Khánh Hòa</a><a class="pill" href="tour.html?tim=L%C3%A0o%20Cai">Lào Cai</a><a class="pill" href="tour.html?tim=Mi%E1%BB%81n%20B%E1%BA%AFc">Miền Bắc</a><a class="pill" href="tour.html?tim=Mi%E1%BB%81n%20Trung%20%E2%80%93%20T%C3%A2y%20Nguy%C3%AAn">Miền Trung – Tây Nguyên</a><a class="pill" href="tour.html?tim=Mi%E1%BB%81n%20T%C3%A2y">Miền Tây</a><a class="pill" href="tour.html?tim=M%C5%A9i%20N%C3%A9">Mũi Né</a><a class="pill" href="tour.html?tim=Nha%20Trang">Nha Trang</a><a class="pill" href="tour.html?tim=Ninh%20Thu%E1%BA%ADn">Ninh Thuận</a><a class="pill" href="tour.html?tim=Phan%20Thi%E1%BA%BFt%20%E2%80%93%20M%C5%A9i%20N%C3%A9">Phan Thiết – Mũi Né</a><a class="pill" href="tour.html?tim=Ph%C3%BA%20Y%C3%AAn">Phú Yên</a><a class="pill" href="tour.html?tim=Qu%E1%BA%A3ng%20Ninh">Quảng Ninh</a><a class="pill" href="tour.html?tim=Sapa">Sapa</a><a class="pill" href="tour.html?tim=Thanh%20H%C3%B3a">Thanh Hóa</a><a class="pill" href="tour.html?tim=Th%C3%A1i%20Lan">Thái Lan</a><a class="pill" href="tour.html?tim=Trung%20Qu%E1%BB%91c">Trung Quốc</a><a class="pill" href="tour.html?tim=Tuy%C3%AAn%20Quang">Tuyên Quang</a><a class="pill" href="tour.html?tim=Y%C3%AAn%20B%C3%A1i">Yên Bái</a><a class="pill" href="tour.html?tim=%C3%9AC">ÚC</a><a class="pill" href="tour.html?tim=%C4%90%C3%A0%20L%E1%BA%A1t">Đà Lạt</a><a class="pill" href="tour.html?tim=%C4%90%C3%A0%20N%E1%BA%B5ng">Đà Nẵng</a><a class="pill" href="tour.html?tim=%C4%90%E1%BA%A3o%20Ph%C3%BA%20Qu%C3%BD">Đảo Phú Quý</a><a class="pill" href="tour.html?tim=%C4%90%E1%BA%A3o%20Ph%C3%BA%20Qu%E1%BB%91c">Đảo Phú Quốc</a><a class="pill" href="tour.html?tim=%C4%90%E1%BA%AFk%20L%E1%BA%AFk">Đắk Lắk</a></div>
+    <div class="more rv"><a class="btn-dark" href="tour.html">Xem tất cả tour</a><a class="pill" href="cam-nang.html">Cẩm nang du lịch</a><a class="pill" href="hinh-anh.html">177 hình ảnh</a><a class="pill" href="gioi-thieu.html">Giới thiệu Dima</a></div>
+  </div>
+</section>
+
 <section class="s-prod" id="pricing">
   <div class="wrap">
     <div class="prod-shell">
@@ -440,7 +464,7 @@ body.menu-open .mmenu a:nth-child(4){transition-delay:.18s}
           </div>
           <div class="g-card build rv" style="--d:2">
             <div class="lbl">Đảo gần Mũi Né</div>
-            <h5>Phú Quý từ Phan Thiết</h5>
+            <h5><a href="tour/du-lich-dao-phu-quy-2n-1d-khoi-hanh-tai-phan-thiet-162.html">Phú Quý từ Phan Thiết</a></h5>
             <ul>
               <li><span><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor"><circle cx="6.5" cy="6.5" r="5.5"/><path d="M6.5 3.5v3l2 1.5"/></svg>Thời gian</span><span>2 ngày 1 đêm</span></li>
               <li><span><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor"><path d="M1 9h11l-2 3H3zM6.5 1v6M6.5 1l4 5h-4"/></svg>Đi bằng</span><span>Tàu</span></li>
@@ -456,22 +480,22 @@ body.menu-open .mmenu a:nth-child(4){transition-delay:.18s}
             <div class="hero-vis">
               <img src="assets/bangkok.jpg" alt="Bangkok">
               <div>
-                <h5>Bangkok, Pattaya</h5><em>5 ngày 4 đêm, 5.990.000đ</em>
-                <ul class="checks"><li>Siem Reap 3.850.000đ</li><li>Đài Loan 12.550.000đ</li><li>Úc 37.990.000đ</li></ul>
+                <h5><a href="tour/bangkok-pattaya-149.html">Bangkok, Pattaya</a></h5><em>5 ngày 4 đêm, 5.990.000đ</em>
+                <ul class="checks"><li><a href="tour/chuong-trinh-tour-ho-chi-minh-siem-riep-148.html">Siem Reap 3.850.000đ</a></li><li><a href="tour/du-lich-dai-loan-he-2018-dai-bac-dai-trung-cao-hung-147.html">Đài Loan 12.550.000đ</a></li><li><a href="tour/du-lich-uc-melbourme-sydney-mua-dong-tu-sai-gon-gia-tot-141.html">Úc 37.990.000đ</a></li></ul>
               </div>
             </div>
-            <a class="view" href="https://zalo.me/0936050228" target="_blank" rel="noopener">Hỏi tour qua Zalo<svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+            <a class="view" href="tour.html?nhom=Tour%20ngo%C3%A0i%20n%C6%B0%E1%BB%9Bc">Xem tour nước ngoài<svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5"/></svg></a>
           </div>
           <div class="g-card rv" style="--d:4" id="match-card">
             <div class="lbl">Giá tour</div>
-            <h5>Từ 1.250.000đ</h5><em>Núi Tà Cú, 2 ngày 1 đêm</em>
+            <h5>Từ 100.000đ</h5><em><a href="tour/tour-xe-jeep-tham-quan-doi-cat-mui-ne-58.html">Xe Jeep đồi cát Mũi Né</a></em>
             <div class="match-row">
               <div class="ring">
                 <svg viewBox="0 0 62 62" style="transform:rotate(-90deg);width:100%;height:100%">
                   <circle cx="31" cy="31" r="26" fill="none" stroke="rgba(42,26,18,.08)" stroke-width="6"/>
                   <circle id="ring-arc" cx="31" cy="31" r="26" fill="none" stroke="#f2c94c" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" style="transition:stroke-dashoffset 2s cubic-bezier(.22,1,.36,1) .3s"/>
                 </svg>
-                <span><b data-count="11" style="font-weight:400">0</b>&nbsp;tour</span>
+                <span><b data-count="113" style="font-weight:400">0</b>&nbsp;tour</span>
               </div>
               <img src="assets/ta-cu.jpg" alt="Khu du lịch Tà Cú">
             </div>
@@ -506,7 +530,7 @@ body.menu-open .mmenu a:nth-child(4){transition-delay:.18s}
             <a href="https://www.google.com/maps/search/?api=1&query=10+Nguy%E1%BB%85n+%C4%90%C3%ACnh+Chi%E1%BB%83u+H%C3%A0m+Ti%E1%BA%BFn+Phan+Thi%E1%BA%BFt" target="_blank" rel="noopener" aria-label="Chỉ đường"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
           </div>
         </div>
-        <div class="rv" style="--d:1"><h6>Dịch vụ</h6><ul><li><a href="#product">Thuê xe có tài xế</a></li><li><a href="#pricing">Tour trong và ngoài nước</a></li><li><a href="#features">Vé, visa, khách sạn</a></li><li><a href="#features">Tour riêng theo đoàn</a></li></ul></div>
+        <div class="rv" style="--d:1"><h6>Dịch vụ</h6><ul><li><a href="thue-xe.html">Thuê xe có tài xế</a></li><li><a href="tour.html">Tour trong và ngoài nước</a></li><li><a href="dich-vu.html">Vé, visa, khách sạn</a></li><li><a href="cam-nang.html">Cẩm nang du lịch</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li></ul></div>
         <div class="rv" style="--d:2"><h6>Gọi người phụ trách</h6><ul><li><a href="tel:0936050228">Anh Định 0936 050 228</a></li><li><a href="tel:0384500190">Anh Định 0384 500 190</a></li><li><a href="tel:0967010668">Chị Liên 0967 010 668</a></li><li><a href="tel:0966923000">Chị Luyến 0966 923 000</a></li></ul></div>
         <div class="rv" style="--d:3"><h6>Văn phòng</h6><ul><li><span>Hàm Tiến, Phan Thiết</span></li><li><a href="mailto:dimaturvn@gmail.com">dimaturvn@gmail.com</a></li></ul></div>
         <div class="mark rv" style="--d:4"><img src="assets/logo.png" alt=""></div>
