@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dima Tour Mũi Né: thuê xe và tour (bản đề xuất thiết kế)</title>
+<meta name="description" content="Xe hợp đồng 4 đến 45 chỗ, limousine và tour từ Mũi Né.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f0e7;--ink:#2a1a12;--ink-2:#5b4a3f;--brown:#3b2116;--pill:#ece3d7;--line:rgba(42,26,18,.08);--glass:rgba(250,245,238,.55);--glass-b:rgba(255,255,255,.55);--r-xl:34px;--ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;font-weight:400;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 24px}
+
+/* animation + headings */
+.js .rv{opacity:0;transform:translate3d(0,28px,0);filter:blur(8px)}
+.rv{transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:calc(var(--d,0) * 90ms + var(--base,0ms))}
+.js .rv-scale{transform:scale(.96) translateY(24px)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em}
+.split .w>span{display:inline-block;will-change:transform}
+.js .split .w>span{transform:translateY(110%) rotate(4deg);opacity:0;transition:transform 1.2s var(--ease),opacity 1.2s var(--ease);transition-delay:calc(var(--i) * 70ms + var(--base,0ms))}
+.js .split.in .w>span{transform:none;opacity:1}
+.h-display{font-weight:400;font-size:clamp(48px,7.6vw,112px);line-height:.96;letter-spacing:-.045em;color:#3a2419}
+.h-display .w>span{background:linear-gradient(180deg,#3a2419 0%,#6d5547 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.h2{font-weight:400;font-size:clamp(34px,4.4vw,62px);line-height:1.02;letter-spacing:-.04em;margin-top:18px;color:#2a1a12}
+.h2 .lt{color:#8d7b6f;font-weight:300}
+.cta h2{font-weight:400;font-size:clamp(56px,8.4vw,128px);line-height:.9;letter-spacing:-.055em;color:#2a1a12}
+
+/* tiếng Việt: chừa chỗ cho dấu chồng, không thì mask và gradient cắt mất dấu */
+.h-display{line-height:1.1;letter-spacing:-.025em}
+.h2{line-height:1.14}
+.cta h2{line-height:1.08}
+.split .w{padding-top:.16em;margin-top:-.16em;padding-left:.14em;padding-right:.14em;margin-left:-.14em;margin-right:-.14em}
+.h-display .w>span{padding:.1em .12em 0;margin:-.1em -.12em 0}
+
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media.kb{animation:kb 26s var(--ease-io) infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+.ai-t{display:grid}
+.ai-t>span{grid-area:1/1}
+.ai-t .ghost{visibility:hidden}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:16px 0;transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease)}
+.nav.scrolled{background:rgba(246,240,231,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);padding:10px 0;box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.nav-l{display:flex;gap:10px}
+.pill{background:var(--pill);border-radius:999px;padding:10px 24px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;transition:.4s var(--ease)}
+.pill:hover{background:#e3d6c6;transform:translateY(-1px)}
+.logo{height:44px;display:grid;place-items:center}
+.logo img{height:44px;width:auto;mix-blend-mode:multiply}
+.nav-r{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.lang{display:flex;align-items:center;gap:7px;font-size:13px}
+.lang svg:first-of-type{border-radius:2px}
+.btn-dark{background:var(--brown);color:#f6ede2;border-radius:999px;padding:11px 26px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;white-space:nowrap;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.btn-dark::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(59,33,22,.6)}
+.btn-dark:hover::before{transform:translateX(120%)}
+.burger{display:none;width:42px;height:42px;border-radius:50%;background:var(--pill);border:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.burger i{width:16px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease)}
+body.menu-open .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
+body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:40;background:rgba(246,240,231,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;pointer-events:none;visibility:hidden;transition:.5s}
+.mmenu a{font-size:34px;letter-spacing:-.03em;opacity:0;transform:translateY(16px);transition:.5s var(--ease)}
+body.menu-open .mmenu{opacity:1;pointer-events:auto;visibility:visible}
+body.menu-open .mmenu a{opacity:1;transform:none}
+body.menu-open .mmenu a:nth-child(2){transition-delay:.06s}
+body.menu-open .mmenu a:nth-child(3){transition-delay:.12s}
+body.menu-open .mmenu a:nth-child(4){transition-delay:.18s}
+
+/* hero */
+.hero{padding-top:118px}
+.hero-head{text-align:center;padding:0 16px}
+.hero-sub{font-style:italic;font-size:clamp(16px,1.5vw,20px);color:var(--ink-2);margin-top:22px}
+.note{font-size:11.5px;color:#8a7a6e;margin-top:8px}
+.hero-card{position:relative;margin-top:34px;border-radius:34px;overflow:hidden;height:clamp(680px,45.5vw,860px);background:#e8dccb;box-shadow:0 40px 80px -50px rgba(59,33,22,.45)}
+.shade{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 55%,rgba(246,240,231,.18),transparent 70%)}
+.studio{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(920px,74%);display:grid;grid-template-columns:1.7fr 1fr;border-radius:26px;background:rgba(240,232,222,.42);backdrop-filter:blur(26px) saturate(130%);-webkit-backdrop-filter:blur(26px) saturate(130%);border:1px solid rgba(255,255,255,.55);box-shadow:0 30px 60px -30px rgba(40,20,10,.35),inset 0 1px 0 rgba(255,255,255,.6);overflow:hidden}
+.chat{padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chat-top{display:flex;align-items:center;gap:7px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#4b3a30}
+.bubble{align-self:flex-end;max-width:72%;background:rgba(255,253,249,.9);border-radius:16px;padding:10px 14px;font-size:12.5px;line-height:1.4;color:#3b2a20;box-shadow:0 6px 18px -10px rgba(40,20,10,.25)}
+.ai{display:flex;flex-direction:column;gap:6px;max-width:82%;font-size:12.5px;line-height:1.5;color:#3d2e25}
+.ai-ic{width:20px;height:20px;border-radius:50%;background:rgba(255,253,249,.92) url(assets/logo.png) center/16px no-repeat}
+.msg{opacity:0;transform:translateY(12px) scale(.98);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.msg.show{opacity:1;transform:none}
+.typing{display:inline-flex;gap:4px;padding:6px 0;justify-self:start;align-self:start}
+.typing i{width:5px;height:5px;border-radius:50%;background:#7a675b;animation:dot 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.cd{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-top:6px}
+.cd small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6a594d}
+.cd strong{display:block;font-weight:400;font-size:clamp(18px,1.7vw,24px);letter-spacing:-.02em;margin-top:2px}
+.slider{width:44%;min-width:120px;text-align:right}
+.slider small{font-size:11.5px;text-transform:none;letter-spacing:0}
+.track{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.55);margin-top:8px}
+.track b{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#e2875c,#d4612f);transition:width 1.8s var(--ease)}
+.track b::after{content:"";position:absolute;right:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#fff;border:2px solid #d4612f;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.prod{padding:14px;border-left:1px solid rgba(255,255,255,.45);display:flex;flex-direction:column;gap:10px}
+.prod>span{font-size:12.5px;color:#4b3a30}
+.prod figure{position:relative;flex:1;border-radius:14px;overflow:hidden;min-height:240px}
+.prod figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transform:scale(1.15);transition:transform 2.4s var(--ease)}
+.prod figure.in img{transform:scale(1)}
+.prod figure::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 1.6s var(--ease) 1.4s forwards}
+@keyframes sheen{to{transform:translateX(100%)}}
+
+/* bento */
+.s-bento,.s-prod,.s-foot{padding-top:120px}
+.bento-shell{position:relative;border-radius:34px;overflow:hidden;padding:72px 40px 40px;isolation:isolate}
+.bento-shell>.media{z-index:-2}
+.bento-shell::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(220,234,248,.55) 0%,rgba(246,240,231,.05) 40%,rgba(246,240,231,.15) 100%)}
+.sec-head{text-align:center;position:relative}
+.eyebrow{display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.8);padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink-2)}
+.lead{max-width:440px;margin:16px auto 0;font-size:14px;color:var(--ink-2);line-height:1.55}
+.bento{margin-top:48px;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.card{position:relative;border-radius:24px;overflow:hidden;background:var(--glass);backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 40px -30px rgba(40,30,20,.35)}
+.js .card.rv.in,.card{transition:opacity 1.1s var(--ease),transform .7s var(--ease),filter 1.1s var(--ease),box-shadow .7s var(--ease)}
+.js .card.rv.in:hover,.card:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 30px 60px -30px rgba(40,30,20,.45);transition-delay:0s}
+.card h4{font-size:16px;font-weight:400}
+.card p{font-size:12px;line-height:1.5;color:#5b4a3f;margin-top:6px}
+.c-pad{padding:14px;display:flex;flex-direction:column;min-height:272px}
+.txt{padding:14px 6px 4px}
+.c-big{grid-row:span 2;min-height:560px;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:transparent;border-color:rgba(255,255,255,.35);isolation:isolate}
+.c-big>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.6s var(--ease)}
+.c-big:hover>img{transform:scale(1.05)}
+.c-big::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(48,30,20,.62) 0%,rgba(48,30,20,.25) 28%,rgba(60,40,28,0) 45%,rgba(60,40,28,.05) 60%,rgba(40,25,15,.55) 100%)}
+.c-big h3{font-size:clamp(28px,2.6vw,38px);font-weight:400;line-height:1.15;letter-spacing:-.035em}
+.c-big h3 span{opacity:.72}
+.c-big p.desc{font-size:12.5px;color:#fff;opacity:.85;max-width:300px;margin-top:12px}
+.avatars{display:flex;align-items:center;gap:10px;font-size:11.5px}
+.avatars div{display:flex;flex:none}
+.avatars img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-8px}
+.avatars img:first-child{margin-left:0}
+.btn-white{display:block;text-align:center;background:#fff;color:#2a1a12;border-radius:999px;padding:12px;font-size:13px;margin-top:14px;transition:transform .4s var(--ease)}
+.btn-white:hover{transform:translateY(-2px)}
+.collage{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:140px;border-radius:16px;overflow:hidden}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:12px;min-height:0;transition:transform 1.4s var(--ease)}
+.card:hover .collage img{transform:scale(1.05)}
+.gauge{position:relative;flex:1;display:grid;place-items:center;min-height:150px}
+.val{position:absolute;top:50%;left:50%;translate:-50% -20%;font-size:30px;letter-spacing:-.03em;white-space:nowrap}
+.ends{position:absolute;bottom:6px;left:12px;right:12px;display:flex;justify-content:space-between;font-size:10px;color:#7a6a5e}
+.rows{flex:1;display:flex;flex-direction:column;gap:6px;padding:6px}
+.row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.62);border-radius:12px;padding:8px;font-size:11.5px;opacity:0;transform:translateX(-14px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i) * 140ms + 400ms)}
+.in .row{opacity:1;transform:none}
+.row img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.row b{font-size:12px;font-weight:500;display:block}
+.row em{font-style:normal;font-size:10.5px;color:#8a7a6e}
+.ok{width:18px;height:18px;border-radius:50%;background:#2a1a12;margin-left:auto;flex:none;display:grid;place-items:center}
+.insight{position:relative;flex:1;border-radius:16px;overflow:hidden;min-height:150px}
+.insight img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.card:hover .insight img{transform:scale(1.06)}
+.chip{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:8px 10px;font-size:10.5px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px -10px rgba(0,0,0,.3);animation:float 6s ease-in-out infinite}
+.chip i{width:8px;height:8px;border-radius:50%;background:#7fb07a;box-shadow:0 0 0 4px rgba(127,176,122,.2)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* tour + bảng giá */
+.prod-shell{position:relative;border-radius:34px;overflow:hidden;padding:72px 40px 0;background:linear-gradient(180deg,#f3ead8 0%,#efe7da 30%,#dfe8f1 70%,#c9dcef 100%)}
+.prod-shell::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;left:50%;transform:translateX(-50%);top:40%;background:radial-gradient(circle,rgba(255,241,214,.9),transparent 65%);filter:blur(10px);pointer-events:none}
+.prices{position:relative;margin:24px auto 0;max-width:860px;text-align:center}
+.prices summary{display:inline-block;cursor:pointer;list-style:none;background:var(--brown);color:#f6ede2;border-radius:999px;padding:11px 26px;font-size:13px}
+.prices summary::-webkit-details-marker{display:none}
+.table-scroll{overflow:auto;margin-top:14px;background:rgba(255,255,255,.75);border-radius:20px;padding:6px 14px}
+.prices table{width:100%;min-width:620px;border-collapse:collapse;font-size:12.5px;text-align:right}
+.prices th,.prices td{padding:9px 6px;border-bottom:1px solid var(--line);font-weight:400;white-space:nowrap}
+.prices th:first-child{text-align:left}
+.prices thead th{font-weight:600}
+.prices small{display:block;margin-top:8px;font-size:11.5px;color:var(--ink-2)}
+.stage{position:relative;margin-top:30px;display:grid;grid-template-columns:1fr 1.05fr 1fr;align-items:end;gap:20px}
+.col{display:flex;flex-direction:column;gap:14px;padding-bottom:48px;min-width:0}
+.g-card{background:rgba(255,255,255,.62);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.85);border-radius:20px;padding:16px;box-shadow:0 20px 40px -30px rgba(40,30,20,.35)}
+.js .g-card.rv.in,.g-card{transition:opacity 1.1s var(--ease),transform .6s var(--ease),filter 1.1s var(--ease)}
+.js .g-card.rv.in:hover{transform:translateY(-4px);transition-delay:0s}
+.lbl{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#8a7a6e}
+.g-card h5{font-size:17px;font-weight:400;letter-spacing:-.01em}
+.g-card em{font-style:normal;font-size:11.5px;color:#8a7a6e}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.g-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:#5b4a3f}
+.g-foot a{width:22px;height:22px;border-radius:50%;background:#f2c94c;display:grid;place-items:center}
+.build h5{margin-top:4px}
+.build ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.build li{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.build li span:first-child{color:#5b4a3f;display:flex;align-items:center;gap:8px}
+.bar{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:11px;color:#8a7a6e}
+.bar .t{flex:1;height:6px;background:rgba(42,26,18,.08);border-radius:99px;overflow:hidden}
+.bar .t b{display:block;height:100%;background:linear-gradient(90deg,#f2c94c,#e9a26a);width:0;transition:width 2.4s var(--ease) .5s}
+.in .bar .t b{width:72%}
+.hand{position:relative;align-self:end;height:640px;border-radius:24px 24px 0 0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 100%)}
+.hand img{position:absolute;left:0;top:0;width:100%;height:115%;object-fit:cover;will-change:transform}
+.hero-vis{display:flex;gap:12px;margin-top:12px}
+.hero-vis>img{width:84px;height:104px;border-radius:12px;flex:none;object-fit:cover}
+.checks{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#5b4a3f}
+.checks li{display:flex;align-items:center;gap:7px}
+.checks li::before{content:"";width:12px;height:12px;border-radius:50%;background:#f2c94c;flex:none}
+.view{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:12.5px}
+.view svg{transition:transform .4s var(--ease)}
+.view:hover svg{transform:translateX(4px)}
+#match-card h5+em{display:block}
+#match-card h5{margin-top:8px}
+.match-row{display:flex;gap:10px;align-items:center;margin-top:12px}
+.ring{position:relative;width:62px;height:62px;flex:none}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;white-space:nowrap}
+.match-row>img{width:100%;min-width:0;height:96px;object-fit:cover;border-radius:12px}
+
+/* cta + footer */
+.cta{position:relative;border-radius:34px;overflow:hidden;min-height:440px;padding:56px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;isolation:isolate}
+.cta>.media{z-index:-2}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(246,240,231,.78) 0%,rgba(246,240,231,.35) 38%,transparent 65%)}
+.cta p{max-width:340px;margin-top:20px;font-size:14px;color:#3d2e25}
+.sub{margin-top:22px;display:flex;align-items:center;gap:6px;width:100%;max-width:420px;background:rgba(255,255,255,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:6px 6px 6px 20px}
+.sub:focus-within{box-shadow:0 0 0 4px rgba(59,33,22,.08)}
+.sub input{flex:1;min-width:0;border:0;background:transparent;outline:0;font-size:13.5px}
+.sub input::placeholder{color:#8a7a6e}
+.foot{padding:72px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr) auto;gap:32px}
+.foot h6{font-size:13px;font-weight:500;margin-bottom:16px}
+.about p{font-size:13px;color:#6a594d;max-width:280px}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{width:36px;height:36px;border-radius:50%;background:var(--pill);display:grid;place-items:center;transition:.4s var(--ease)}
+.socials a:hover{background:#e3d6c6;transform:translateY(-3px)}
+.socials svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.foot ul{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.foot li a,.foot li span{font-size:13px;color:#6a594d;position:relative;overflow-wrap:anywhere}
+.foot li a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.foot li a:hover{color:#2a1a12}
+.foot li a:hover::after{transform:scaleX(1);transform-origin:left}
+.mark img{width:72px;mix-blend-mode:multiply}
+.legal{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:#8a7a6e}
+
+@media (max-width:1100px){
+  .studio{width:90%}
+  .hero-card{height:720px}
+  .bento{grid-template-columns:1fr 1fr}
+  .c-big{grid-row:auto;grid-column:span 2;min-height:480px}
+  .stage{grid-template-columns:1fr 1fr}
+  .hand{grid-column:span 2;order:-1;height:520px;max-width:520px;width:100%;justify-self:center}
+  .stage .col{padding-bottom:0}
+  .stage .col:last-child{padding-bottom:40px}
+  .foot-grid{grid-template-columns:repeat(3,1fr)}
+  .about{grid-column:span 3}
+}
+@media (max-width:860px){
+  .nav-l,.lang{display:none}
+  .burger{display:flex}
+  .nav .wrap{grid-template-columns:auto 1fr auto}
+  .logo{order:-1}
+  .nav-r{gap:10px;grid-column:3}
+  .hero-card{height:auto;padding:120px 14px 14px}
+  .studio{position:relative;left:auto;top:auto;translate:none;width:100%;grid-template-columns:1fr}
+  .prod{border-left:0;border-top:1px solid rgba(255,255,255,.45);padding:14px}
+  #hero-fig{flex:none;min-height:0;aspect-ratio:16/10}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .btn-dark{padding:10px 18px;font-size:12px}
+  .hero{padding-top:96px}
+  .hero-card{border-radius:24px;padding:72px 10px 10px}
+  .studio{border-radius:20px}
+  .chat{padding:18px 16px;gap:10px}
+  .bubble,.ai{max-width:92%;font-size:12px}
+  .cd{flex-direction:column;align-items:flex-start}
+  .cd strong{font-size:20px}
+  .slider{width:100%;text-align:left}
+  .prod{padding:12px 16px 16px}
+  #hero-fig{aspect-ratio:4/3}
+  .s-bento,.s-prod,.s-foot{padding-top:80px}
+  .bento-shell,.prod-shell{padding:48px 14px 14px;border-radius:24px}
+  .prod-shell{padding-bottom:0}
+  .bento{grid-template-columns:1fr}
+  .c-big{grid-column:auto;min-height:440px;padding:22px}
+  .stage{grid-template-columns:1fr}
+  .hand{grid-column:auto;height:420px}
+  .cta{padding:28px 20px;min-height:460px;border-radius:24px}
+  .cta::before{background:linear-gradient(180deg,rgba(246,240,231,.1) 0%,rgba(246,240,231,.55) 45%,rgba(246,240,231,.85) 100%)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .about{grid-column:span 2}
+  .mark{display:none}
+  .legal{flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .js .rv,.js .split .w>span,.msg,.row{opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <nav class="nav-l" aria-label="Mục chính">
+      <a class="pill" href="#product">Thuê xe</a>
+      <a class="pill" href="#features">Về Dima</a>
+      <a class="pill" href="#pricing">Tour, giá</a>
+    </nav>
+    <a class="logo" href="#"><img src="assets/logo.png" alt="Dima Tour"></a>
+    <div class="nav-r">
+      <span class="lang">VIE
+        <svg width="20" height="14" viewBox="0 0 20 14"><path fill="#da251d" d="M0 0h20v14H0z"/><path fill="#ff0" d="m10 3 .94 2.9h3.05L11.5 7.7l.95 2.9L10 8.8l-2.45 1.8.95-2.9-2.49-1.8h3.05z"/></svg>
+      </span>
+      <a class="btn-dark" href="#start">Đặt xe</a>
+      <button class="burger" id="burger" type="button" aria-label="Mở menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="mmenu" id="mmenu" aria-label="Menu">
+  <a href="#product">Thuê xe</a>
+  <a href="#features">Về Dima</a>
+  <a href="#pricing">Tour, giá</a>
+  <a href="tel:0936050228">Gọi 0936 050 228</a>
+</nav>
+
+<main>
+<section class="hero" id="product">
+  <div class="wrap">
+    <div class="hero-head">
+      <h1 class="h-display split" data-split style="--base:150ms">Từ Mũi Né,<br>đi đâu cũng có xe</h1>
+      <p class="hero-sub rv" style="--base:700ms">Xe hợp đồng 4 đến 45 chỗ và limousine, có tài xế.</p>
+      <p class="note rv" style="--base:800ms">Bản đề xuất thiết kế, chưa phải website chính thức của Dima Tour.</p>
+    </div>
+    <div class="hero-card rv rv-scale" style="--base:850ms">
+      <video class="media" id="v-hero" autoplay muted loop playsinline preload="auto" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_093821_db49f268-cd69-4ac0-b92b-e0b8a7062322.png"></video>
+      <img class="media kb" data-fallback="v-hero" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_093821_db49f268-cd69-4ac0-b92b-e0b8a7062322.png" alt="">
+      <div class="shade"></div>
+      <div class="studio" id="studio">
+        <div class="chat">
+          <div class="chat-top msg">Ví dụ hỏi giá xe
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m2 3.5 3 3 3-3"/></svg>
+          </div>
+          <div class="bubble msg">Nhà mình 6 người, từ Sài Gòn xuống Mũi Né thì đi xe nào?</div>
+          <div class="ai msg"><div class="ai-ic"></div><div class="ai-t" data-text="Dạ xe 7 chỗ giá 1.400.000đ. Nếu nhiều hành lý thì đi xe 16 chỗ cho rộng, giá 1.800.000đ. Giá trọn chuyến, có tài xế."></div></div>
+          <div class="bubble msg">Muốn ngồi êm hơn thì sao?</div>
+          <div class="ai msg"><div class="ai-ic"></div><div class="ai-t" data-text="Có limousine, tuyến này 2.800.000đ. Giá chưa gồm VAT 10% và không áp dụng ngày lễ, Tết. Gọi 0936 050 228 để giữ xe."></div></div>
+          <div class="cd msg">
+            <div><small>Tuyến đang hỏi</small><strong>Sài Gòn ⇄ Mũi Né</strong></div>
+            <div class="slider"><small>Limousine</small><div class="track"><b id="hero-track"></b></div></div>
+          </div>
+        </div>
+        <div class="prod">
+          <span class="msg">Xe của Dima</span>
+          <figure id="hero-fig" class="msg"><img src="assets/limousine.jpg" alt="Xe limousine Dima Tour"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-bento" id="features">
+  <div class="wrap">
+    <div class="bento-shell">
+      <video class="media" id="v-bento" autoplay muted loop playsinline preload="metadata" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_093819_8ee49f04-c4b4-4be9-9788-e5f7030697ce.png"></video>
+      <img class="media kb" data-fallback="v-bento" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_093819_8ee49f04-c4b4-4be9-9788-e5f7030697ce.png" alt="">
+      <div class="sec-head">
+        <span class="eyebrow rv">Hơn 10 năm ở Bình Thuận</span>
+        <h2 class="h2 split" data-split>Người Hàm Tiến lo<br><span class="lt">chuyến đi của bạn</span></h2>
+        <p class="lead rv" style="--d:3">Thuê xe, đặt tour, mua vé, làm giấy tờ du lịch: hỏi một chỗ là xong.</p>
+      </div>
+      <div class="bento">
+        <div class="card c-big rv" style="--d:1">
+          <img src="assets/hero.jpg" alt="Thuyền thúng và tàu cá ở Mũi Né">
+          <div>
+            <h3>Làm du lịch<br><span>ngay tại Mũi Né.</span></h3>
+            <p class="desc">Năm 2017, Hiệp hội Du lịch tỉnh Bình Thuận tôn vinh Dima Tour là doanh nghiệp du lịch tiêu biểu.</p>
+          </div>
+          <div>
+            <div class="avatars">
+              <div><img src="assets/phu-quy.jpg" alt=""><img src="assets/ta-cu.jpg" alt=""><img src="assets/nha-trang.jpg" alt=""></div>
+              Hợp tác cùng Vietravel, Saigontourist, Fiditour
+            </div>
+            <a class="btn-white" href="tel:0936050228">Gọi 0936 050 228</a>
+          </div>
+        </div>
+        <div class="card c-pad rv" style="--d:2">
+          <div class="collage">
+            <img src="assets/limousine.jpg" alt="Xe limousine" style="object-position:50% 70%">
+            <img src="assets/ta-cu.jpg" alt="Đoàn khách ở khu du lịch Tà Cú">
+          </div>
+          <div class="txt"><h4>Xe có tài xế</h4><p>Đi tỉnh, đón ga Phan Thiết và Bình Thuận, thuê 6 tiếng hoặc cả ngày.</p></div>
+        </div>
+        <div class="card c-pad rv" style="--d:3" id="gauge-card">
+          <div class="gauge">
+            <svg viewBox="0 0 180 100" style="width:180px;height:110px;overflow:visible">
+              <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#a9c6e6"/><stop offset="1" stop-color="#e9a77d"/></linearGradient></defs>
+              <path d="M10 95 A80 80 0 0 1 170 95" fill="none" stroke="rgba(42,26,18,.1)" stroke-width="12" stroke-linecap="round"/>
+              <path id="g-arc" d="M10 95 A80 80 0 0 1 170 95" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="252" stroke-dashoffset="252" style="transition:stroke-dashoffset 2.2s cubic-bezier(.22,1,.36,1)"/>
+            </svg>
+            <div class="val"><span data-count="45">0</span> chỗ</div>
+            <div class="ends"><span>4 chỗ</span><span>45 chỗ</span></div>
+          </div>
+          <div class="txt"><h4>Đủ cỡ xe cho đoàn</h4><p>4–7, 16, 29, 35, 45 chỗ và limousine.</p></div>
+        </div>
+        <div class="card c-pad rv" style="--d:4">
+          <div class="rows">
+            <div class="row" style="--i:0"><img src="assets/bangkok.jpg" alt=""><span><b>Vé máy bay, vé xe</b><em>Đặt hộ khách</em></span><span class="ok"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="#fff" stroke-width="1.6"><path d="m1.5 4.8 2 2 4-4.4"/></svg></span></div>
+            <div class="row" style="--i:1"><img src="assets/dai-loan.jpg" alt=""><span><b>Visa, hồ sơ</b><em>Pháp lý, dịch thuật</em></span><span class="ok"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="#fff" stroke-width="1.6"><path d="m1.5 4.8 2 2 4-4.4"/></svg></span></div>
+            <div class="row" style="--i:2"><img src="assets/nha-trang.jpg" alt=""><span><b>Khách sạn</b><em>Đặt phòng</em></span><span class="ok"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="#fff" stroke-width="1.6"><path d="m1.5 4.8 2 2 4-4.4"/></svg></span></div>
+          </div>
+          <div class="txt"><h4>Lo luôn giấy tờ</h4><p>Khỏi chạy nhiều nơi trước chuyến đi.</p></div>
+        </div>
+        <div class="card c-pad rv" style="--d:5">
+          <div class="insight">
+            <img src="assets/co-to.jpg" alt="Khách tắm biển">
+            <div class="chip"><i></i>Tour ghép hằng ngày</div>
+          </div>
+          <div class="txt"><h4>Tour riêng theo đoàn</h4><p>Cho công ty và gia đình, ngoài các tour ghép.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-prod" id="pricing">
+  <div class="wrap">
+    <div class="prod-shell">
+      <div class="sec-head">
+        <span class="eyebrow rv">Tour đang bán</span>
+        <h2 class="h2 split" data-split>Từ đảo Phú Quý<br><span class="lt">tới Cairo, Sydney</span></h2>
+        <p class="lead rv" style="--d:3">Giá tham khảo theo web hiện tại của Dima. Gọi để lấy giá mới nhất.</p>
+      </div>
+      <details class="prices">
+        <summary>Xem bảng giá thuê xe</summary>
+        <div class="table-scroll" data-lenis-prevent><table id="table"></table></div>
+        <small>Đơn vị: nghìn đồng. Chưa gồm VAT 10%. Không áp dụng ngày lễ, Tết.</small>
+      </details>
+      <div class="stage" id="stage">
+        <div class="col">
+          <div class="g-card rv" style="--d:1">
+            <div class="lbl">Trong nước</div>
+            <div class="thumbs"><img src="assets/ta-cu.jpg" alt="Tà Cú"><img src="assets/co-to.jpg" alt="Cô Tô"><img src="assets/nha-trang.jpg" alt="Nha Trang"></div>
+            <div class="g-foot">Nha Trang 4 đảo 2.593.000đ<a href="https://zalo.me/0936050228" target="_blank" rel="noopener" aria-label="Hỏi tour trong nước qua Zalo"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#3b2116" stroke-width="1.6"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5"/></svg></a></div>
+          </div>
+          <div class="g-card build rv" style="--d:2">
+            <div class="lbl">Đảo gần Mũi Né</div>
+            <h5>Phú Quý từ Phan Thiết</h5>
+            <ul>
+              <li><span><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor"><circle cx="6.5" cy="6.5" r="5.5"/><path d="M6.5 3.5v3l2 1.5"/></svg>Thời gian</span><span>2 ngày 1 đêm</span></li>
+              <li><span><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor"><path d="M1 9h11l-2 3H3zM6.5 1v6M6.5 1l4 5h-4"/></svg>Đi bằng</span><span>Tàu</span></li>
+              <li><span><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor"><path d="M1 3h11v7H1z"/><circle cx="6.5" cy="6.5" r="1.8"/></svg>Giá</span><span>1.890.000đ</span></li>
+            </ul>
+            <div class="bar"><div class="t"><b></b></div>Có xe máy quanh đảo</div>
+          </div>
+        </div>
+        <div class="hand rv" style="--d:2"><img id="hand-img" src="assets/hero.jpg" alt="Bến thuyền Mũi Né"></div>
+        <div class="col">
+          <div class="g-card rv" style="--d:3">
+            <div class="lbl">Nước ngoài</div>
+            <div class="hero-vis">
+              <img src="assets/bangkok.jpg" alt="Bangkok">
+              <div>
+                <h5>Bangkok, Pattaya</h5><em>5 ngày 4 đêm, 5.990.000đ</em>
+                <ul class="checks"><li>Siem Reap 3.850.000đ</li><li>Đài Loan 12.550.000đ</li><li>Úc 37.990.000đ</li></ul>
+              </div>
+            </div>
+            <a class="view" href="https://zalo.me/0936050228" target="_blank" rel="noopener">Hỏi tour qua Zalo<svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+          </div>
+          <div class="g-card rv" style="--d:4" id="match-card">
+            <div class="lbl">Giá tour</div>
+            <h5>Từ 1.250.000đ</h5><em>Núi Tà Cú, 2 ngày 1 đêm</em>
+            <div class="match-row">
+              <div class="ring">
+                <svg viewBox="0 0 62 62" style="transform:rotate(-90deg);width:100%;height:100%">
+                  <circle cx="31" cy="31" r="26" fill="none" stroke="rgba(42,26,18,.08)" stroke-width="6"/>
+                  <circle id="ring-arc" cx="31" cy="31" r="26" fill="none" stroke="#f2c94c" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" style="transition:stroke-dashoffset 2s cubic-bezier(.22,1,.36,1) .3s"/>
+                </svg>
+                <span><b data-count="11" style="font-weight:400">0</b>&nbsp;tour</span>
+              </div>
+              <img src="assets/ta-cu.jpg" alt="Khu du lịch Tà Cú">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-foot" id="start">
+  <div class="wrap">
+    <div class="cta rv rv-scale">
+      <video class="media" id="v-cta" autoplay muted loop playsinline preload="metadata" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_093820_6e4510b1-3415-4522-80ef-8d3f9cebcfa5.png"></video>
+      <img class="media kb" data-fallback="v-cta" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_093820_6e4510b1-3415-4522-80ef-8d3f9cebcfa5.png" alt="">
+      <h2 class="split" data-split>Đi<br>thôi</h2>
+      <p class="rv" style="--d:2">Để lại số điện thoại, bấm gửi rồi dán vào Zalo. Dima gọi lại báo giá chuyến của bạn.</p>
+      <form class="sub rv" style="--d:3" id="sub">
+        <input type="tel" required aria-label="Số điện thoại" placeholder="Số điện thoại" pattern="[0-9 +.]{9,15}">
+        <button class="btn-dark" type="submit">Gửi qua Zalo</button>
+      </form>
+    </div>
+    <footer class="foot">
+      <div class="foot-grid">
+        <div class="about rv" style="--d:0">
+          <h6>Dima Tour</h6>
+          <p>Công ty TNHH XNK Thương mại và Du lịch Dima Tour. Số 10 Nguyễn Đình Chiểu, phường Hàm Tiến, Phan Thiết, Bình Thuận.</p>
+          <div class="socials">
+            <a href="tel:0936050228" aria-label="Gọi điện"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+            <a href="https://zalo.me/0936050228" target="_blank" rel="noopener" aria-label="Zalo"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></a>
+            <a href="mailto:dimaturvn@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></a>
+            <a href="https://www.google.com/maps/search/?api=1&query=10+Nguy%E1%BB%85n+%C4%90%C3%ACnh+Chi%E1%BB%83u+H%C3%A0m+Ti%E1%BA%BFn+Phan+Thi%E1%BA%BFt" target="_blank" rel="noopener" aria-label="Chỉ đường"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+          </div>
+        </div>
+        <div class="rv" style="--d:1"><h6>Dịch vụ</h6><ul><li><a href="#product">Thuê xe có tài xế</a></li><li><a href="#pricing">Tour trong và ngoài nước</a></li><li><a href="#features">Vé, visa, khách sạn</a></li><li><a href="#features">Tour riêng theo đoàn</a></li></ul></div>
+        <div class="rv" style="--d:2"><h6>Gọi người phụ trách</h6><ul><li><a href="tel:0936050228">Anh Định 0936 050 228</a></li><li><a href="tel:0384500190">Anh Định 0384 500 190</a></li><li><a href="tel:0967010668">Chị Liên 0967 010 668</a></li><li><a href="tel:0966923000">Chị Luyến 0966 923 000</a></li></ul></div>
+        <div class="rv" style="--d:3"><h6>Văn phòng</h6><ul><li><span>Hàm Tiến, Phan Thiết</span></li><li><a href="mailto:dimaturvn@gmail.com">dimaturvn@gmail.com</a></li></ul></div>
+        <div class="mark rv" style="--d:4"><img src="assets/logo.png" alt=""></div>
+      </div>
+      <div class="legal"><span>Bản đề xuất thiết kế, chưa phải website chính thức</span><span>© Dima Tour</span><span>Mũi Né, Bình Thuận</span></div>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+document.documentElement.classList.add('js');
+
+const VIDEOS = {
+  "v-hero":  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261022_054532_4648c53b-8840-4872-b054-016a86833f5c.mp4",
+  "v-bento": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261022_054543_65a4e3d3-ce77-45a9-8917-60ce35999ea7.mp4",
+  "v-cta":   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261022_054543_cc94675a-b1cc-47a8-8843-c55665b0f33b.mp4"
+};
+
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // 1) background videos: fade the still out once the video actually plays
+  Object.entries(VIDEOS).forEach(([id, url]) => {
+    const v = document.getElementById(id);
+    const still = document.querySelector('[data-fallback="' + id + '"]');
+    if (!v) return;
+    v.src = url;
+    v.addEventListener('playing', () => {
+      if (still) { still.style.transition = 'opacity 1.2s'; still.style.opacity = 0; }
+    }, { once: true });
+    v.play().catch(() => {});
+  });
+
+  // 2) split headings into words, keeping nested spans and <br>
+  document.querySelectorAll('[data-split]').forEach(el => {
+    let i = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++);
+            w.appendChild(s); frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    };
+    walk(el);
+  });
+
+  // 3) count-up
+  const countUp = el => {
+    const end = +el.dataset.count, t0 = performance.now(), dur = reduce ? 1 : 2000;
+    const tick = t => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  // 4) reveal on scroll (low threshold so tall blocks, like the stacked hero card on phones, still trigger)
+  const reveal = el => {
+    if (el.classList.contains('in')) return;
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(countUp);
+    if (el.id === 'gauge-card') document.getElementById('g-arc').style.strokeDashoffset = 252 * (1 - .94);
+    if (el.id === 'match-card') document.getElementById('ring-arc').style.strokeDashoffset = 163.4 * (1 - .94);
+  };
+  const targets = document.querySelectorAll('.rv,[data-split]');
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
+  }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(el => io.observe(el));
+  // safety net: reveal anything already on screen even if the observer is late
+  const sweep = () => targets.forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight * 0.94 && r.bottom > 0) reveal(el);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(sweep));
+  addEventListener('load', sweep);
+
+  // 5) hero card: reserve each reply's final height, then run two independent sequences that start together
+  document.querySelectorAll('#studio .ai-t').forEach(el => {
+    el.innerHTML = '<span class="ghost"></span><span class="live"></span>';
+    el.firstChild.textContent = el.dataset.text;
+  });
+  const typeInto = (el, text, speed = 14) => new Promise(res => {
+    const live = el.querySelector('.live');
+    if (reduce) { live.textContent = text; return res(); }
+    live.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    setTimeout(() => {
+      live.textContent = ''; let k = 0;
+      const step = () => { k += 2; live.textContent = text.slice(0, k); k < text.length ? setTimeout(step, speed) : res(); };
+      step();
+    }, 650);
+  });
+  const runColumn = async (items, done) => {
+    await wait(reduce ? 0 : 1500);
+    for (const m of items) {
+      m.classList.add('show');
+      if (m.id === 'hero-fig') m.classList.add('in');
+      const t = m.querySelector('.ai-t');
+      if (t) await typeInto(t, t.dataset.text);
+      else await wait(reduce ? 0 : 380);
+    }
+    if (done) done();
+  };
+  runColumn([...document.querySelectorAll('#studio .chat .msg')], () => {
+    document.getElementById('hero-track').style.width = '84%';
+  });
+  runColumn([...document.querySelectorAll('#studio .prod .msg')]);
+
+  // 6) smooth scroll + one scroll handler for nav state and hand parallax
+  const nav = document.getElementById('nav');
+  const hand = document.getElementById('hand-img');
+  const stage = document.getElementById('stage');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 20);
+    if (!reduce && hand && stage) {
+      const r = stage.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      hand.style.transform = 'translate3d(0,' + (-p * 12).toFixed(2) + '%,0)';
+    }
+  };
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ duration: 1.25, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on('scroll', onScroll);
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  } else {
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; }
+    }, { passive: true });
+  }
+  onScroll();
+
+  // 7) anchor links + mobile menu
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    document.body.classList.remove('menu-open');
+    if (id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(target, { offset: -70 });
+    else target.scrollIntoView({ behavior: 'smooth' });
+  }));
+  document.getElementById('burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+})();
+
+// Dima: bảng giá xe (nghìn đồng) và form gửi số qua Zalo
+(() => {
+  const cars = ['4–7 chỗ', '16 chỗ', 'Limousine', '29 chỗ', '35 chỗ', '45 chỗ'];
+  const routes = [
+    ['Mũi Né ⇄ Sài Gòn', 1400, 1800, 2800, 3500, 4500, 5500],
+    ['Mũi Né ⇄ Nha Trang', 1400, 1800, 2800, 3500, 4500, 5500],
+    ['Mũi Né ⇄ Vũng Tàu', 1400, 1700, 2800, 3500, 4500, 5500],
+    ['Mũi Né ⇄ Đà Lạt', 1400, 1800, 2500, 3500, 4500, 5500],
+    ['Mũi Né ⇄ Phan Rang', 1300, 1600, 2300, 3000, 3500, 4500],
+    ['Mũi Né ⇄ Bình Châu', 1400, 1600, 2500, 3000, 3500, 4500],
+    ['Phan Thiết ⇄ Bình Dương', 1400, 1800, 2800, 3500, 4500, 5500],
+    ['Phan Thiết ⇄ Đồng Nai', 1300, 1600, 2500, 3000, 3500, 4500],
+    ['Sài Gòn ⇄ Vũng Tàu', 1200, 1600, 2500, 3000, 3500, 4500],
+    ['Sài Gòn ⇄ Nha Trang', 3000, 3500, 5000, 6000, 7000, 8000],
+    ['Sài Gòn ⇄ Đà Lạt', 2500, 3500, 4500, 4500, 5500, 6500],
+    ['Sài Gòn ⇄ Tây Ninh', 1400, 1700, 2600, 2500, 3000, 4000],
+    ['Nha Trang ⇄ Đà Lạt', 1300, 1600, 2600, 2500, 3500, 4500],
+    ['Ga Bình Thuận ⇄ Mũi Né', 600, 700, null, 1500, 1800, 2200],
+    ['Ga Phan Thiết ⇄ Mũi Né', 400, 500, null, 1300, 1500, 1800],
+    ['Trong Mũi Né, Phan Thiết 6 tiếng', 800, 900, null, 1800, 2300, 3000],
+    ['Trong Mũi Né, Phan Thiết cả ngày', 1300, 1600, null, 2500, 3000, 3500],
+  ];
+  document.getElementById('table').innerHTML =
+    '<thead><tr><th>Tuyến</th>' + cars.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' +
+    routes.map(([name, ...p]) => '<tr><th>' + name + '</th>' + p.map(v => '<td>' + (v === null ? '' : v.toLocaleString('vi-VN')) + '</td>').join('') + '</tr>').join('') +
+    '</tbody>';
+
+  const form = document.getElementById('sub');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const button = form.querySelector('button');
+    const message = 'Dima gọi lại giúp mình số ' + form.querySelector('input').value.trim();
+    // Zalo không nhận sẵn nội dung qua link, nên chép vào clipboard để khách dán.
+    navigator.clipboard?.writeText(message).then(() => { button.textContent = 'Đã chép ✓'; });
+    window.open('https://zalo.me/0936050228', '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
